@@ -46,7 +46,7 @@
   .option.selected { border-color: #2563eb; background: #eff6ff; }
   .option.correct { background: #e6f4ea; border-color: #a8d5b5; }
   .option.wrong   { background: #fdecec; border-color: #e8b4b4; }
-  .option input { margin-top: 3px; accent-color: #2563eb; }
+  .option input { display: none; }
   .nav { display: flex; justify-content: space-between; margin-top: 20px; gap: 10px; flex-wrap: wrap; }
   .result-score { font-size: 34px; font-weight: 800; margin: 6px 0 2px; }
   .result-line { color: #6b7280; margin-bottom: 18px; }
@@ -89,7 +89,7 @@
   .history-item:hover { border-color: #93c5fd; background: #f8faff; }
   .history-title { font-weight: 600; }
   .history-meta { color: #6b7280; font-size: 13px; }
-  .qnav { display: flex; flex-wrap: wrap; gap: 6px; margin: 14px 0 6px; }
+  .qnav { display: flex; flex-wrap: wrap; gap: 6px; margin: 14px 0 6px; justify-content: center; }
   .qdot {
     width: 32px; height: 32px; border-radius: 7px; border: 1.5px solid #d1d5db;
     background: #fff; font-size: 13px; font-weight: 600; cursor: pointer; transition: .12s;
@@ -109,6 +109,11 @@
     width: 28px;
     height: 28px;
     font-size: 12px;
+  }
+}
+@media (max-width: 600px) {
+  #subtitle {
+    display: none;
   }
 }
 </style>
