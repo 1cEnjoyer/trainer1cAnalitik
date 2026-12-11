@@ -70,7 +70,17 @@
   .badge-no { background: #fdecec; color: #991b1b; }
   .badge-skip { background: #e5e7eb; color: #374151; }
   .controls { margin-top: 18px; display: flex; gap: 10px; flex-wrap: wrap; }
-  select { padding: 9px 12px; border-radius: 8px; border: 1.5px solid #d1d5db; font-size: 14px; background: #fff; }
+  select { 
+  padding: 9px 12px; 
+  border-radius: 8px; 
+  border: 1.5px solid #d1d5db; 
+  font-size: 14px; 
+  background: #fff; 
+  width: 100%;
+  max-width: 100%;
+  white-space: normal;
+  word-wrap: break-word;
+}
   .history-item {
     display: flex; justify-content: space-between; align-items: center;
     padding: 12px 14px; border: 1.5px solid #e5e7eb; border-radius: 9px; margin-bottom: 8px;
@@ -91,13 +101,23 @@
   .exam-score { font-weight: 800; font-size: 16px; }
   .exam-verdict-pass { color: #166534; font-weight: 700; font-size: 12px; margin-top: 2px; }
   .exam-verdict-fail { color: #991b1b; font-weight: 700; font-size: 12px; margin-top: 2px; }
+@media (max-width: 600px) {
+  .qnav {
+    justify-content: center;
+  }
+  .qdot {
+    width: 28px;
+    height: 28px;
+    font-size: 12px;
+  }
+}
 </style>
 </head>
 <body>
 <div class="wrap">
   <div class="topbar">
     <div>
-      <h1>Тренажёр для подготовки к экзамену <br>1с:Аналитик "Кадровый учет и расчет зарплаты"</h1>
+      <h1 id="main-title">Тренажёр для подготовки к экзамену<br>1с:Аналитик "Кадровый учет и расчет зарплаты"</h1>
       <div class="sub" id="subtitle" style="margin-bottom:0;">Загрузка…</div>
     </div>
     <button class="btn btn-ghost btn-sm" id="btn-menu-global" style="display:none;">⤴ В главное меню</button>
@@ -1562,6 +1582,11 @@ function show(name){
   Object.values(screens).forEach(s => s.style.display = 'none');
   screens[name].style.display = 'block';
   $('btn-menu-global').style.display = (name === 'start') ? 'none' : 'inline-block';
+  
+  const mainTitle = document.getElementById('main-title');
+  if (mainTitle) {
+    mainTitle.style.display = (name === 'start') ? 'block' : 'none';
+  }
 }
 
 function shuffle(arr){
