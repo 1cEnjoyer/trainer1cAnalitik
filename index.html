@@ -89,7 +89,14 @@
   .history-item:hover { border-color: #93c5fd; background: #f8faff; }
   .history-title { font-weight: 600; }
   .history-meta { color: #6b7280; font-size: 13px; }
-  .qnav { display: flex; flex-wrap: wrap; gap: 6px; margin: 14px 0 6px; justify-content: center; }
+  .qnav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 14px 0 6px;
+  justify-content: center;
+  width: 100%;
+}
   .qdot {
     width: 32px; height: 32px; border-radius: 7px; border: 1.5px solid #d1d5db;
     background: #fff; font-size: 13px; font-weight: 600; cursor: pointer; transition: .12s;
@@ -102,13 +109,11 @@
   .exam-verdict-pass { color: #166534; font-weight: 700; font-size: 12px; margin-top: 2px; }
   .exam-verdict-fail { color: #991b1b; font-weight: 700; font-size: 12px; margin-top: 2px; }
 @media (max-width: 600px) {
-  .qnav {
-    justify-content: center;
-  }
   .qdot {
-    width: 28px;
-    height: 28px;
+    width: 30px !important;
+    height: 30px !important;
     font-size: 12px;
+    margin: 0;
   }
 }
 @media (max-width: 600px) {
