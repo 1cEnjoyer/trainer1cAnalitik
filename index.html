@@ -90,35 +90,35 @@
   .history-title { font-weight: 600; }
   .history-meta { color: #6b7280; font-size: 13px; }
   .qnav {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 4px;
-  margin: 14px 0 6px;
-  justify-content: center;
+  display: grid;
+  grid-template-columns: repeat(9, 1fr);
+  gap: 6px;
+  margin: 16px auto;
   width: 100%;
+  max-width: 340px;
 }
-  .qdot {
-    width: 32px; height: 32px; border-radius: 7px; border: 1.5px solid #d1d5db;
-    background: #fff; font-size: 13px; font-weight: 600; cursor: pointer; transition: .12s;
-  }
-  .qdot:hover { border-color: #93c5fd; }
-  .qdot.current { border-color: #2563eb; background: #eff6ff; color: #1d4ed8; }
-  .qdot.ok { background: #e6f4ea; border-color: #a8d5b5; }
-  .qdot.no { background: #fdecec; border-color: #e8b4b4; }
-  .exam-score { font-weight: 800; font-size: 16px; }
-  .exam-verdict-pass { color: #166534; font-weight: 700; font-size: 12px; margin-top: 2px; }
-  .exam-verdict-fail { color: #991b1b; font-weight: 700; font-size: 12px; margin-top: 2px; }
-@media (max-width: 600px) {
-  .qdot {
-    width: 30px !important;
-    height: 30px !important;
-    font-size: 12px;
-    margin: 0;
-  }
+
+.qdot {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  border-radius: 7px; 
+  border: 1.5px solid #d1d5db;
+  background: #fff; 
+  font-size: 14px; 
+  font-weight: 600; 
+  cursor: pointer; 
+  transition: .12s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
 }
-@media (max-width: 600px) {
-  #subtitle {
-    display: none;
+
+@media (max-width: 400px) {
+  
+  .qnav {
+    grid-template-columns: repeat(7, 1fr);
+    max-width: 280px;
   }
 }
 </style>
