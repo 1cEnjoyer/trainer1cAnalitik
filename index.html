@@ -8,7 +8,7 @@
   * { box-sizing: border-box; }
   body {
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
-    background: #f4f6f9; margin: 0; padding: 20px; color: #1f2937;
+    background: #f4f6f9; margin: 0; padding: 12px; color: #1f2937;
   }
   .wrap { max-width: 860px; margin: 0 auto; }
   .topbar {
@@ -17,14 +17,19 @@
   }
   h1 { font-size: 22px; margin: 0; }
   .sub { color: #6b7280; font-size: 14px; margin-bottom: 18px; }
+  .topbar-actions {
+    display: flex; gap: 8px; align-items: center; flex-wrap: wrap;
+  }
   .card {
-    background: #fff; border-radius: 12px; padding: 24px;
+    background: #fff; border-radius: 12px; padding: 16px;
     box-shadow: 0 1px 3px rgba(0,0,0,.08), 0 8px 24px rgba(0,0,0,.04);
   }
   .btn {
-    display: inline-block; border: 0; border-radius: 8px; padding: 11px 20px;
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    border: 0; border-radius: 8px; padding: 11px 20px;
     font-size: 15px; font-weight: 600; cursor: pointer; transition: .15s;
   }
+  .btn svg { flex: 0 0 auto; }
   .btn-sm { padding: 8px 14px; font-size: 14px; }
   .btn-primary { background: #2563eb; color: #fff; }
   .btn-primary:hover { background: #1d4ed8; }
@@ -35,6 +40,32 @@
   .btn-danger:hover { background: #fecaca; }
   .btn-fav { background: #fde68a; color: #78350f; }
   .btn-fav:hover { background: #fcd34d; }
+  .btn-success { background: #16a34a; color: #fff; }
+  .btn-success:hover { background: #15803d; }
+  
+  /* Сетка главного меню */
+  .menu-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 20px;
+    width: 100%;
+  }
+  .menu-col {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    width: 100%;
+  }
+  .menu-grid .btn {
+    font-size: 19.2px;
+    padding: 12px 16px;
+    width: 100%;
+    text-align: center;
+    min-height: 52px;
+    color: #000000;
+  }
+  
   .progress { height: 6px; background: #e5e7eb; border-radius: 99px; overflow: hidden; margin-bottom: 18px; }
   .progress > div { height: 100%; background: #2563eb; width: 0; transition: width .2s; }
   .qnum { font-size: 13px; color: #6b7280; margin-bottom: 6px; }
@@ -50,7 +81,20 @@
   .option.wrong   { background: #f8cfcf; border-color: #d98080; }
   .option.correct, .option.wrong { box-shadow: inset 0 0 0 1px rgba(0,0,0,.04); }
   .option input { display: none; }
-  .nav { display: flex; justify-content: space-between; margin-top: 20px; gap: 10px; flex-wrap: wrap; }
+
+  /* Навигация по вопросам */
+  .nav { 
+    display: flex; 
+    justify-content: space-between; 
+    margin-top: 20px; 
+    gap: 10px; 
+    flex-wrap: wrap;
+  }
+  .nav-exam-finish {
+    margin-top: 10px;
+    display: flex;
+  }
+  
   .result-score { font-size: 34px; font-weight: 800; margin: 6px 0 2px; }
   .result-line { color: #6b7280; margin-bottom: 18px; }
   .verdict {
@@ -73,17 +117,7 @@
   .badge-no { background: #f8cfcf; color: #7f1d1d; }
   .badge-skip { background: #e5e7eb; color: #374151; }
   .controls { margin-top: 18px; display: flex; gap: 10px; flex-wrap: wrap; }
-  select { 
-  padding: 9px 12px; 
-  border-radius: 8px; 
-  border: 1.5px solid #d1d5db; 
-  font-size: 14px; 
-  background: #fff; 
-  width: 100%;
-  max-width: 100%;
-  white-space: normal;
-  word-wrap: break-word;
-}
+  
   .history-item {
     display: flex; justify-content: space-between; align-items: center;
     padding: 12px 14px; border: 1.5px solid #e5e7eb; border-radius: 9px; margin-bottom: 8px;
@@ -91,111 +125,100 @@
   }
   .history-item:hover { border-color: #93c5fd; background: #f8faff; }
   .history-title { font-weight: 600; }
-  .history-meta { color: #6b7280; font-size: 13px; }
-  .qnav {
-  display: grid;
-  grid-template-columns: repeat(9, 1fr);
-  gap: 6px;
-  margin: 16px auto;
-  width: 100%;
-  max-width: 340px;
-}
+  .history-meta { font-size: 13px; }
 
-.qdot {
-  width: 100%;
-  aspect-ratio: 1 / 1;
-  border-radius: 7px; 
-  border: 1.5px solid #d1d5db;
-  background: #fff; 
-  font-size: 14px; 
-  font-weight: 600; 
-  cursor: pointer; 
-  transition: .12s;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 0;
-}
-.qdot.current { border-color: #2563eb; background: #eff6ff; color: #1d4ed8; }
-
-@media (max-width: 400px) {
+  /* Статусы блоков */
+  .block-done-perfect { background: #bbf7d0; border-color: #4ade80; }
+  .block-done-perfect:hover { background: #a7f3d0; border-color: #22c55e; }
+  .block-done-perfect .history-meta { color: #166534; }
   
+  .block-done-errors { background: #f0fdf4; border-color: #86efac; }
+  .block-done-errors:hover { background: #dcfce7; border-color: #4ade80; }
+  .block-done-errors .history-meta { color: #15803d; }
+  
+  /* Статусы экзаменов */
+  .exam-pass { background: #bbf7d0; border-color: #4ade80; }
+  .exam-pass:hover { background: #a7f3d0; }
+  .exam-pass .history-meta { color: #166534; }
+  
+  .exam-fail { background: #fecaca; border-color: #f87171; }
+  .exam-fail:hover { background: #fca5a5; }
+  .exam-fail .history-meta { color: #991b1b; }
+
   .qnav {
-    grid-template-columns: repeat(7, 1fr);
-    max-width: 280px;
+    display: grid;
+    grid-template-columns: repeat(9, 1fr);
+    gap: 6px;
+    margin: 16px auto;
+    width: 100%;
+    max-width: 340px;
   }
-}
-
-.qdot.ok { 
-  background: #c8e6d0; 
-  border-color: #6fbf8b; 
-  color: #14532d;
-}
-.qdot.no { 
-  background: #f8cfcf; 
-  border-color: #d98080; 
-  color: #7f1d1d;
-}
-
-@media (max-width: 768px) {
-  #subtitle {
-    display: none !important;
+  .qdot {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    border-radius: 7px; 
+    border: 1.5px solid #d1d5db;
+    background: #fff; 
+    font-size: 14px; 
+    font-weight: 600; 
+    cursor: pointer; 
+    transition: .12s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
   }
-}
+  .qdot.current { border-color: #2563eb; background: #eff6ff; color: #1d4ed8; }
+  
+  @media (max-width: 400px) {
+    .qnav { grid-template-columns: repeat(7, 1fr); max-width: 280px; }
+  }
+  
+  .qdot.ok { background: #c8e6d0; border-color: #6fbf8b; color: #14532d; }
+  .qdot.no { background: #f8cfcf; border-color: #d98080; color: #7f1d1d; }
+  
+  @media (max-width: 768px) {
+    #subtitle { display: none !important; }
+  }
 
-/* ===== ИЗБРАННОЕ: звёздочка ===== */
-.qhead {
-  display: flex; align-items: flex-start; gap: 10px;
-  margin-bottom: 16px;
-}
-.star-btn {
-  flex: 0 0 auto;
-  width: 34px; height: 34px;
-  border-radius: 8px;
-  border: 1.5px solid #d1d5db;
-  background: #fff;
-  cursor: pointer;
-  display: inline-flex; align-items: center; justify-content: center;
-  padding: 0;
-  transition: .15s;
-  color: #9ca3af;
-  line-height: 1;
-}
-.star-btn:hover { border-color: #f59e0b; color: #f59e0b; }
-.star-btn svg { width: 20px; height: 20px; display: block; }
-.star-btn.active {
-  border-color: #f59e0b;
-  background: #fef3c7;
-  color: #f59e0b;
-  box-shadow: 0 0 0 2px #fde68a, 0 0 10px rgba(245, 158, 11, .55);
-}
-.star-btn.active svg { fill: #f59e0b; }
+  /* ===== ИЗБРАННОЕ: звёздочка ===== */
+  .qhead { display: flex; align-items: flex-start; gap: 10px; margin-bottom: 16px; }
+  .star-btn {
+    flex: 0 0 auto; width: 34px; height: 34px; border-radius: 8px;
+    border: 1.5px solid #d1d5db; background: #fff; cursor: pointer;
+    display: inline-flex; align-items: center; justify-content: center;
+    padding: 0; transition: .15s; color: #9ca3af; line-height: 1;
+  }
+  .star-btn:hover { border-color: #f59e0b; color: #f59e0b; }
+  .star-btn svg { width: 20px; height: 20px; display: block; }
+  .star-btn.active {
+    border-color: #f59e0b; background: #fef3c7; color: #f59e0b;
+    box-shadow: 0 0 0 2px #fde68a, 0 0 10px rgba(245, 158, 11, .55);
+  }
+  .star-btn.active svg { fill: #f59e0b; }
 
-.star-mini {
-  width: 26px; height: 26px;
-  border-radius: 6px;
-  border: 1.5px solid #d1d5db;
-  background: #fff;
-  color: #9ca3af;
-  cursor: pointer;
-  display: inline-flex; align-items: center; justify-content: center;
-  padding: 0;
-  transition: .15s;
-  line-height: 1;
-}
-.star-mini:hover { border-color: #f59e0b; color: #f59e0b; }
-.star-mini.active {
-  border-color: #f59e0b;
-  background: #fef3c7;
-  color: #f59e0b;
-  box-shadow: 0 0 0 2px #fde68a, 0 0 8px rgba(245, 158, 11, .5);
-}
-.star-mini svg { width: 16px; height: 16px; display: block; }
-.star-mini.active svg { fill: #f59e0b; }
+  .star-mini {
+    width: 26px; height: 26px; border-radius: 6px;
+    border: 1.5px solid #d1d5db; background: #fff; color: #9ca3af;
+    cursor: pointer; display: inline-flex; align-items: center; justify-content: center;
+    padding: 0; transition: .15s; line-height: 1;
+  }
+  .star-mini:hover { border-color: #f59e0b; color: #f59e0b; }
+  .star-mini.active {
+    border-color: #f59e0b; background: #fef3c7; color: #f59e0b;
+    box-shadow: 0 0 0 2px #fde68a, 0 0 8px rgba(245, 158, 11, .5);
+  }
+  .star-mini svg { width: 16px; height: 16px; display: block; }
+  .star-mini.active svg { fill: #f59e0b; }
 
-.fav-empty {
-  color: #6b7280; font-style: italic; padding: 8px 0;
-}
+  .fav-empty { color: #6b7280; font-style: italic; padding: 8px 0; }
+
+  @media (max-width: 600px) {
+    body { padding: 6px; }
+    .card { padding: 12px; border-radius: 10px; }
+    .menu-grid { gap: 8px; margin-bottom: 12px; }
+    .menu-grid .btn { font-size: 16px; padding: 10px 12px; min-height: 44px; }
+  }
 </style>
 </head>
 <body>
@@ -205,32 +228,35 @@
       <h1 id="main-title">Тренажёр для подготовки к экзамену<br>1с:Аналитик "Кадровый учет и расчет зарплаты"</h1>
       <div class="sub" id="subtitle" style="margin-bottom:0;">Загрузка…</div>
     </div>
-    <button class="btn btn-ghost btn-sm" id="btn-menu-global" style="display:none;">⤴ В главное меню</button>
+    <div class="topbar-actions" id="topbar-actions" style="display:none;">
+      <button class="btn btn-ghost btn-sm" id="btn-to-blocks" style="display:none;">⤴ К списку блоков</button>
+      <button class="btn btn-ghost btn-sm" id="btn-menu-global">⤴ В главное меню</button>
+    </div>
   </div>
 
   <!-- ГЛАВНОЕ МЕНЮ -->
   <div id="screen-start" class="card">
-    <p style="margin-top:0">Выберите режим:</p>
-    <div class="controls" style="flex-direction:column; align-items:flex-start;">
-      <button class="btn btn-primary" id="btn-block">Пройти блок (режим обучения)</button>
-      <div style="display:flex; gap:10px; align-items:center;">
-        <select id="block-select"></select>
-        <span style="color:#6b7280; font-size:14px;" id="block-info"></span>
+    <div class="menu-grid">
+      <div class="menu-col">
+        <button class="btn btn-primary" id="btn-block">🎓 Обучение</button>
+        <button class="btn btn-success" id="btn-random14">📋 Экзамен</button>
+        <button class="btn btn-fav" id="btn-favorites">⭐ Избранное</button>
       </div>
-      <button class="btn btn-ghost" id="btn-random14" style="margin-top:8px;">Экзамен</button>
-      <button class="btn btn-fav" id="btn-favorites" style="margin-top:8px;">⭐ Избранное</button>
-    </div>
-
-    <div id="history-section" style="margin-top:28px; display:none;">
-      <h3 style="margin:0 0 10px; font-size:16px;">История обучения</h3>
-      <div id="history-list"></div>
-      <button class="btn btn-ghost btn-sm" id="btn-clear-history" style="margin-top:6px;">Очистить историю обучения</button>
     </div>
 
     <div id="exam-history-section" style="margin-top:28px; display:none;">
       <h3 style="margin:0 0 10px; font-size:16px;">История экзаменов</h3>
       <div id="exam-history-list"></div>
       <button class="btn btn-ghost btn-sm" id="btn-clear-exam-history" style="margin-top:6px;">Очистить историю экзаменов</button>
+    </div>
+  </div>
+
+  <!-- ЭКРАН ВЫБОРА БЛОКА -->
+  <div id="screen-blocks" class="card" style="display:none;">
+    <h2 style="margin-top:0">Обучение · выберите блок</h2>
+    <div id="blocks-list"></div>
+    <div class="controls">
+      <button class="btn btn-ghost" id="btn-blocks-home">В меню</button>
     </div>
   </div>
 
@@ -259,12 +285,15 @@
     </div>
     <div id="options"></div>
     <div class="qnav" id="qnav"></div>
+    
+    <!-- Кнопки Назад и Далее на одном уровне -->
     <div class="nav">
       <button class="btn btn-ghost" id="btn-prev">← Назад</button>
-      <div style="display:flex; gap:10px;">
-        <button class="btn btn-danger" id="btn-finish-exam" style="display:none;">Закончить экзамен</button>
-        <button class="btn btn-primary" id="btn-next">Далее →</button>
-      </div>
+      <button class="btn btn-primary" id="btn-next">Далее →</button>
+    </div>
+    <!-- Кнопка Завершить экзамен (только для экзамена) -->
+    <div class="nav-exam-finish">
+      <button class="btn btn-danger" id="btn-finish-exam" style="display:none; width: 100%;">Закончить экзамен</button>
     </div>
   </div>
 
@@ -278,19 +307,6 @@
     <div class="controls">
       <button class="btn btn-primary" id="btn-restart">Пройти ещё раз</button>
       <button class="btn btn-ghost" id="btn-home">В меню</button>
-    </div>
-  </div>
-
-  <!-- КОНЕЦ ОБУЧЕНИЯ -->
-  <div id="screen-learned" class="card" style="display:none;">
-    <h2 style="margin-top:0">Блок пройден</h2>
-    <p style="color:#4b5563; line-height:1.5;">
-      Вы прошли все вопросы блока в режиме обучения. Оценка не выставляется — это тренировка.
-      Вы можете вернуться к этому блоку в любой момент из «Истории обучения» в главном меню и поменять ответы.
-    </p>
-    <div class="controls">
-      <button class="btn btn-primary" id="btn-learned-again">Пройти блок ещё раз</button>
-      <button class="btn btn-ghost" id="btn-learned-home">В меню</button>
     </div>
   </div>
 </div>
@@ -1667,29 +1683,33 @@ const QUESTIONS = [
 const MAX_SCORE = 14;
 const EXAM_SECONDS = 30 * 60;
 const PASS_CORRECT = 12;
-const LS_KEY = 'hr_trainer_history_v1';
 const LS_EXAM_KEY = 'hr_trainer_exam_history_v1';
 const LS_FAV_KEY = 'hr_trainer_favorites_v1';
+const LS_KEY = 'hr_trainer_history_v1';
 
 const state = { mode:null, questions:[], answers:[], index:0, timeLeft:0, timerId:null };
 
 const $ = id => document.getElementById(id);
 const screens = {
   start:$('screen-start'),
+  blocks:$('screen-blocks'),
   favorites:$('screen-favorites'),
   quiz:$('screen-quiz'),
-  result:$('screen-result'),
-  learned:$('screen-learned')
+  result:$('screen-result')
 };
 
 function show(name){
   Object.values(screens).forEach(s => s.style.display = 'none');
   screens[name].style.display = 'block';
-  $('btn-menu-global').style.display = (name === 'start') ? 'none' : 'inline-block';
   
+  const isStart = (name === 'start');
+  $('topbar-actions').style.display = isStart ? 'none' : 'flex';
+  const showToBlocks = (name === 'quiz' && state.mode !== 'random');
+  $('btn-to-blocks').style.display = showToBlocks ? 'inline-flex' : 'none';
+
   const mainTitle = document.getElementById('main-title');
   if (mainTitle) {
-    mainTitle.style.display = (name === 'start') ? 'block' : 'none';
+    mainTitle.style.display = isStart ? 'block' : 'none';
   }
 }
 
@@ -1750,6 +1770,7 @@ function saveHistory(h){
 
 function persistBlockProgress(){
   if (state.mode !== 'block') return;
+  if (!state.questions.length) return;
   const block = state.questions[0].block;
   const title = state.questions[0].block_title || ('Блок ' + block);
   const h = loadHistory();
@@ -1768,9 +1789,32 @@ function buildBlockFromHistory(blockNum){
   if (!entry) return null;
   const map = new Map(QUESTIONS.filter(q => q.block === blockNum).map(q => [q.num_in_block, q]));
   const list = (entry.ids || []).map(id => map.get(id)).filter(Boolean);
+  if (!list.length) return null;
   const answers = (entry.answers || []).slice(0, list.length);
   while (answers.length < list.length) answers.push(null);
   return { list, answers };
+}
+
+function blockStats(blockNum){
+  const h = loadHistory();
+  const entry = h[blockNum];
+  if (!entry) return { answered:0, correct:0, total:0, status:'new' };
+  const total = (entry.ids || []).length;
+  const answered = (entry.answers || []).filter(a => a !== null).length;
+  const correct = (entry.answers || []).reduce((acc, a, i) => {
+    const q = QUESTIONS.find(q => q.block === blockNum && q.num_in_block === entry.ids[i]);
+    return acc + (q && a === q.correct ? 1 : 0);
+  }, 0);
+  
+  let status = 'new';
+  if (answered > 0) {
+    if (answered >= total && total > 0) {
+      status = (correct === total) ? 'perfect' : 'errors';
+    } else {
+      status = 'progress';
+    }
+  }
+  return { answered, correct, total, status };
 }
 
 /* ================= ИСТОРИЯ ЭКЗАМЕНОВ ================= */
@@ -1800,26 +1844,8 @@ function getBlocks(){
 function updateSubtitle(){
   const blocks = getBlocks();
   $('subtitle').textContent = `Вопросов всего: ${QUESTIONS.length} · Блоков: ${blocks.length}`;
-  const sel = $('block-select');
-  const prev = sel.value;
-  sel.innerHTML = '';
-  blocks.forEach(([num, info]) => {
-    const o = document.createElement('option');
-    o.value = num;
-    o.textContent = `${info.title} (${info.count} вопр.)`;
-    sel.appendChild(o);
-  });
-  if (prev) sel.value = prev;
-  updateBlockInfo();
-  renderHistory();
   renderExamHistory();
   renderFavoritesButtonState();
-}
-
-function updateBlockInfo(){
-  const num = Number($('block-select').value);
-  const qs = QUESTIONS.filter(q => q.block === num);
-  $('block-info').textContent = `${qs.length} вопросов`;
 }
 
 function renderFavoritesButtonState(){
@@ -1827,43 +1853,6 @@ function renderFavoritesButtonState(){
   const btn = $('btn-favorites');
   if (!btn) return;
   btn.textContent = n ? `⭐ Избранное (${n})` : '⭐ Избранное';
-}
-
-function renderHistory(){
-  const h = loadHistory();
-  const keys = Object.keys(h).map(Number).sort((a,b) => a-b);
-  const section = $('history-section');
-  const list = $('history-list');
-
-  if (!keys.length){ section.style.display = 'none'; return; }
-  section.style.display = 'block';
-  list.innerHTML = '';
-
-  keys.forEach(num => {
-    const entry = h[num];
-    const answered = (entry.answers || []).filter(a => a !== null).length;
-    const total = (entry.ids || []).length;
-    const correct = (entry.answers || []).reduce((acc, a, i) => {
-      const q = QUESTIONS.find(q => q.block === num && q.num_in_block === entry.ids[i]);
-      return acc + (q && a === q.correct ? 1 : 0);
-    }, 0);
-
-    const item = document.createElement('div');
-    item.className = 'history-item';
-    item.innerHTML = `
-      <div>
-        <div class="history-title">${escapeHtml(entry.title || ('Блок ' + num))}</div>
-        <div class="history-meta">Отвечено ${answered}/${total} · верно ${correct} · обновлено ${new Date(entry.updatedAt).toLocaleString('ru-RU')}</div>
-      </div>
-      <div style="color:#2563eb; font-weight:600;">Продолжить →</div>
-    `;
-    item.addEventListener('click', () => {
-      const restored = buildBlockFromHistory(num);
-      if (!restored){ alert('Не удалось восстановить блок.'); return; }
-      startSession('block', restored.list, restored.answers);
-    });
-    list.appendChild(item);
-  });
 }
 
 function renderExamHistory(){
@@ -1885,12 +1874,11 @@ function renderExamHistory(){
     const passed = correct >= PASS_CORRECT;
 
     const item = document.createElement('div');
-    item.className = 'history-item';
+    item.className = 'history-item ' + (passed ? 'exam-pass' : 'exam-fail');
     item.innerHTML = `
       <div>
         <div class="history-title">Экзамен · ${new Date(rec.date).toLocaleString('ru-RU')}</div>
         <div class="history-meta">Верно ${correct} из ${total} · ${total ? Math.round(correct/total*100) : 0}%</div>
-        <div class="${passed ? 'exam-verdict-pass' : 'exam-verdict-fail'}">${passed ? 'Сдан' : 'Не сдан'}</div>
       </div>
       <div class="exam-score">${score} / ${MAX_SCORE}</div>
     `;
@@ -2024,6 +2012,7 @@ function buildExamQuestions(){
   }
   return picked;
 }
+
 /* ================= ТАЙМЕР ЭКЗАМЕНА ================= */
 function fmtTime(sec){
   const m = Math.floor(sec / 60).toString().padStart(2, '0');
@@ -2060,6 +2049,7 @@ function stopExamTimer(){
   const el = $('timer');
   if (el) el.style.display = 'none';
 }
+
 /* ================= ОТРИСОВКА ВОПРОСА ================= */
 function render(){
   const q = state.questions[state.index];
@@ -2123,11 +2113,11 @@ function render(){
   $('btn-prev').disabled = state.index === 0;
   $('btn-prev').style.opacity = state.index === 0 ? .45 : 1;
 
-  $('btn-finish-exam').style.display = isExam ? 'inline-block' : 'none';
+  $('btn-finish-exam').style.display = isExam ? 'flex' : 'none';
 
   const answered = state.answers[state.index] !== null;
   const last = state.index === total - 1;
-  $('btn-next').textContent = last ? (isLearn ? 'К списку' : 'К списку') : 'Далее →';
+  $('btn-next').textContent = last ? 'Завершить' : 'Далее →';
   $('btn-next').disabled = !answered;
   $('btn-next').style.opacity = answered ? 1 : .55;
 }
@@ -2138,8 +2128,7 @@ function finish(){
 
   if (state.mode === 'block'){
     persistBlockProgress();
-    renderHistory();
-    show('learned');
+    openBlocksScreen();
     return;
   }
 
@@ -2186,7 +2175,76 @@ function finish(){
   show('result');
 }
 
-/* ================= ИЗБРАННЫЕ: ЭКРАН ================= */
+/* ================= ЭКРАН БЛОКОВ ================= */
+function renderBlocksScreen(){
+  const blocks = getBlocks();
+  const list = $('blocks-list');
+  list.innerHTML = '';
+  if (!blocks.length){
+    const p = document.createElement('div');
+    p.className = 'fav-empty';
+    p.textContent = 'Вопросов нет.';
+    list.appendChild(p);
+    return;
+  }
+  
+  blocks.forEach(([num, info]) => {
+    const st = blockStats(num);
+    let statusLabel, action, actionColor;
+    let extraClass = '';
+
+    if (st.status === 'perfect'){
+      statusLabel = 'Пройден';
+      action = 'Пройти заново →';
+      actionColor = '#065f46';
+      extraClass = 'block-done-perfect';
+    } else if (st.status === 'errors'){
+      statusLabel = `Пройден с ошибками`;
+      action = 'Пройти заново →';
+      actionColor = '#16a34a';
+      extraClass = 'block-done-errors';
+    } else if (st.status === 'progress') {
+      statusLabel = `В процессе · ${st.answered}/${st.total}`;
+      action = 'Продолжить →';
+      actionColor = '#2563eb';
+    } else {
+      statusLabel = `Не начат · ${info.count} вопросов`;
+      action = 'Начать →';
+      actionColor = '#2563eb';
+    }
+
+    const item = document.createElement('div');
+    item.className = 'history-item ' + extraClass;
+    item.title = action;
+    item.innerHTML = `
+      <div>
+        <div class="history-title">${escapeHtml(info.title)}</div>
+        <div class="history-meta">${statusLabel}</div>
+      </div>
+      <div style="color:${actionColor}; font-weight:600;">${action}</div>
+    `;
+    item.addEventListener('click', () => {
+      const qs = QUESTIONS.filter(q => q.block === num)
+        .sort((a,b) => a.num_in_block - b.num_in_block);
+      
+      // Функционал "Пройти заново" теперь идентичен "Продолжить"
+      const restored = buildBlockFromHistory(num);
+      if (restored) {
+        startSession('block', restored.list, restored.answers);
+      } else {
+        startSession('block', qs, null);
+      }
+    });
+    list.appendChild(item);
+  });
+}
+
+function openBlocksScreen(){
+  renderBlocksScreen();
+  show('blocks');
+}
+
+/* ================= ЭКРАН ИЗБРАННОГО ================= */
 function renderFavoritesScreen(){
   const list = $('fav-list');
   const favs = favoriteQuestionsOrdered();
@@ -2201,7 +2259,7 @@ function renderFavoritesScreen(){
   }
   $('btn-fav-shuffle').style.display = 'inline-block';
 
-  favs.forEach((q, idx) => {
+  favs.forEach((q) => {
     const item = document.createElement('div');
     item.className = 'history-item';
     item.title = 'Открыть этот вопрос';
@@ -2222,8 +2280,6 @@ function renderFavoritesScreen(){
       renderFavoritesScreen();
     });
 
-    // Клик по карточке — открыть выбранный вопрос в составе всей колоды,
-    // отсортированной по естественному порядку (блок 1→14), с фокусом на выбранном.
     item.addEventListener('click', () => {
       const ordered = favoriteQuestionsOrdered();
       const startIdx = ordered.findIndex(x => qKey(x) === qKey(q));
@@ -2251,21 +2307,13 @@ function goHome(){
 
 $('btn-menu-global').addEventListener('click', goHome);
 $('btn-home').addEventListener('click', goHome);
-$('btn-learned-home').addEventListener('click', goHome);
 $('btn-fav-home').addEventListener('click', goHome);
-
-$('block-select').addEventListener('change', updateBlockInfo);
-
-$('btn-block').addEventListener('click', () => {
-  const num = Number($('block-select').value);
-  const list = QUESTIONS.filter(q => q.block === num)
-    .sort((a,b) => a.num_in_block - b.num_in_block);
-  if (!list.length) { alert('В этом блоке нет вопросов.'); return; }
-  const h = loadHistory();
-  let answers = null;
-  if (h[num]) answers = buildBlockFromHistory(num)?.answers || null;
-  startSession('block', list, answers);
+$('btn-blocks-home').addEventListener('click', goHome);
+$('btn-to-blocks').addEventListener('click', () => {
+  openBlocksScreen();
 });
+
+$('btn-block').addEventListener('click', openBlocksScreen);
 
 $('btn-random14').addEventListener('click', () => {
   if (QUESTIONS.length === 0) { alert('Нет вопросов.'); return; }
@@ -2315,18 +2363,6 @@ $('btn-finish-exam').addEventListener('click', () => {
 
 $('btn-restart').addEventListener('click', () => {
   startSession('random', buildExamQuestions());
-});
-
-$('btn-learned-again').addEventListener('click', () => {
-  const num = state.questions[0].block;
-  const list = QUESTIONS.filter(q => q.block === num).sort((a,b) => a.num_in_block - b.num_in_block);
-  startSession('block', list, new Array(list.length).fill(null));
-});
-
-$('btn-clear-history').addEventListener('click', () => {
-  if (!confirm('Удалить всю историю обучения?')) return;
-  saveHistory({});
-  renderHistory();
 });
 
 $('btn-clear-exam-history').addEventListener('click', () => {
