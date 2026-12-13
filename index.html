@@ -179,6 +179,7 @@
   
   @media (max-width: 768px) {
     #subtitle { display: none !important; }
+	h1 { font-size: 16px !important; } 
   }
 
   /* ===== ИЗБРАННОЕ: звёздочка ===== */
@@ -275,8 +276,8 @@
       <div class="sub" id="subtitle" style="margin-bottom:0;">Загрузка…</div>
     </div>
     <div class="topbar-actions" id="topbar-actions" style="display:none;">
-      <button class="btn btn-ghost btn-sm" id="btn-to-blocks" style="display:none;">⤴ К списку блоков</button>
-      <button class="btn btn-ghost btn-sm" id="btn-menu-global">⤴ В главное меню</button>
+      <button class="btn btn-ghost btn-sm" id="btn-to-blocks" style="display:none;">К списку блоков</button>
+      <button class="btn btn-ghost btn-sm" id="btn-menu-global">В главное меню</button>
     </div>
   </div>
 
@@ -334,8 +335,8 @@
     
     <!-- Кнопки Назад и Далее на одном уровне -->
     <div class="nav">
-      <button class="btn btn-ghost" id="btn-prev">← Назад</button>
-      <button class="btn btn-primary" id="btn-next">Далее →</button>
+      <button class="btn btn-ghost" id="btn-prev">Назад</button>
+      <button class="btn btn-primary" id="btn-next">Далее</button>
     </div>
     <!-- Кнопка Завершить экзамен (только для экзамена) -->
     <div class="nav-exam-finish">
@@ -2163,7 +2164,7 @@ function render(){
 
   const answered = state.answers[state.index] !== null;
   const last = state.index === total - 1;
-  $('btn-next').textContent = last ? 'Завершить' : 'Далее →';
+  $('btn-next').textContent = last ? 'Завершить' : 'Далее';
   $('btn-next').disabled = !answered;
   $('btn-next').style.opacity = answered ? 1 : .55;
 }
@@ -2241,21 +2242,21 @@ function renderBlocksScreen(){
 
     if (st.status === 'perfect'){
       statusLabel = 'Пройден';
-      action = 'Пройти заново →';
+      action = 'Пройти заново';
       actionColor = '#065f46';
       extraClass = 'block-done-perfect';
     } else if (st.status === 'errors'){
       statusLabel = `Пройден с ошибками`;
-      action = 'Пройти заново →';
+      action = 'Пройти заново';
       actionColor = '#16a34a';
       extraClass = 'block-done-errors';
     } else if (st.status === 'progress') {
       statusLabel = `В процессе · ${st.answered}/${st.total}`;
-      action = 'Продолжить →';
+      action = 'Продолжить';
       actionColor = '#2563eb';
     } else {
       statusLabel = `Не начат · ${info.count} вопросов`;
-      action = 'Начать →';
+      action = 'Начать';
       actionColor = '#2563eb';
     }
 
