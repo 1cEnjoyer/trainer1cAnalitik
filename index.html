@@ -33,6 +33,8 @@
   .btn-ghost:hover { background: #e0e7ff; }
   .btn-danger { background: #fee2e2; color: #991b1b; }
   .btn-danger:hover { background: #fecaca; }
+  .btn-fav { background: #fde68a; color: #78350f; }
+  .btn-fav:hover { background: #fcd34d; }
   .progress { height: 6px; background: #e5e7eb; border-radius: 99px; overflow: hidden; margin-bottom: 18px; }
   .progress > div { height: 100%; background: #2563eb; width: 0; transition: width .2s; }
   .qnum { font-size: 13px; color: #6b7280; margin-bottom: 6px; }
@@ -44,8 +46,9 @@
   }
   .option:hover { border-color: #93c5fd; background: #f8faff; }
   .option.selected { border-color: #2563eb; background: #eff6ff; }
-  .option.correct { background: #e6f4ea; border-color: #a8d5b5; }
-  .option.wrong   { background: #fdecec; border-color: #e8b4b4; }
+  .option.correct { background: #c8e6d0; border-color: #6fbf8b; }
+  .option.wrong   { background: #f8cfcf; border-color: #d98080; }
+  .option.correct, .option.wrong { box-shadow: inset 0 0 0 1px rgba(0,0,0,.04); }
   .option input { display: none; }
   .nav { display: flex; justify-content: space-between; margin-top: 20px; gap: 10px; flex-wrap: wrap; }
   .result-score { font-size: 34px; font-weight: 800; margin: 6px 0 2px; }
@@ -54,20 +57,20 @@
     display: inline-block; font-weight: 800; font-size: 18px; padding: 8px 16px;
     border-radius: 9px; margin-bottom: 14px;
   }
-  .verdict-pass { background: #e6f4ea; color: #166534; }
-  .verdict-fail { background: #fdecec; color: #991b1b; }
+  .verdict-pass { background: #c8e6d0; color: #14532d; }
+  .verdict-fail { background: #f8cfcf; color: #7f1d1d; }
   .review-item { border-top: 1px solid #e5e7eb; padding: 14px 0; }
   .review-item:first-child { border-top: 0; }
   .review-q { font-weight: 600; margin-bottom: 8px; line-height: 1.4; }
   .review-opt { padding: 5px 8px; border-radius: 6px; margin-bottom: 4px; font-size: 14px; }
-  .opt-correct { background: #e6f4ea; }
+  .opt-correct { background: #c8e6d0; }
   .opt-correct b { font-weight: 800; }
-  .opt-wrong { background: #fdecec; }
+  .opt-wrong { background: #f8cfcf; }
   .opt-neutral { color: #6b7280; }
   .opt-unanswered { color: #6b7280; font-style: italic; }
   .badge { display: inline-block; font-size: 12px; padding: 2px 8px; border-radius: 99px; margin-left: 8px; vertical-align: middle; }
-  .badge-ok { background: #e6f4ea; color: #166534; }
-  .badge-no { background: #fdecec; color: #991b1b; }
+  .badge-ok { background: #c8e6d0; color: #14532d; }
+  .badge-no { background: #f8cfcf; color: #7f1d1d; }
   .badge-skip { background: #e5e7eb; color: #374151; }
   .controls { margin-top: 18px; display: flex; gap: 10px; flex-wrap: wrap; }
   select { 
@@ -113,6 +116,7 @@
   justify-content: center;
   padding: 0;
 }
+.qdot.current { border-color: #2563eb; background: #eff6ff; color: #1d4ed8; }
 
 @media (max-width: 400px) {
   
@@ -123,20 +127,74 @@
 }
 
 .qdot.ok { 
-  background: #e6f4ea; 
-  border-color: #a8d5b5; 
-  color: #166534;
+  background: #c8e6d0; 
+  border-color: #6fbf8b; 
+  color: #14532d;
 }
 .qdot.no { 
-  background: #fdecec; 
-  border-color: #e8b4b4; 
-  color: #991b1b;
+  background: #f8cfcf; 
+  border-color: #d98080; 
+  color: #7f1d1d;
 }
 
 @media (max-width: 768px) {
   #subtitle {
     display: none !important;
   }
+}
+
+/* ===== ИЗБРАННОЕ: звёздочка ===== */
+.qhead {
+  display: flex; align-items: flex-start; gap: 10px;
+  margin-bottom: 16px;
+}
+.star-btn {
+  flex: 0 0 auto;
+  width: 34px; height: 34px;
+  border-radius: 8px;
+  border: 1.5px solid #d1d5db;
+  background: #fff;
+  cursor: pointer;
+  display: inline-flex; align-items: center; justify-content: center;
+  padding: 0;
+  transition: .15s;
+  color: #9ca3af;
+  line-height: 1;
+}
+.star-btn:hover { border-color: #f59e0b; color: #f59e0b; }
+.star-btn svg { width: 20px; height: 20px; display: block; }
+.star-btn.active {
+  border-color: #f59e0b;
+  background: #fef3c7;
+  color: #f59e0b;
+  box-shadow: 0 0 0 2px #fde68a, 0 0 10px rgba(245, 158, 11, .55);
+}
+.star-btn.active svg { fill: #f59e0b; }
+
+.star-mini {
+  width: 26px; height: 26px;
+  border-radius: 6px;
+  border: 1.5px solid #d1d5db;
+  background: #fff;
+  color: #9ca3af;
+  cursor: pointer;
+  display: inline-flex; align-items: center; justify-content: center;
+  padding: 0;
+  transition: .15s;
+  line-height: 1;
+}
+.star-mini:hover { border-color: #f59e0b; color: #f59e0b; }
+.star-mini.active {
+  border-color: #f59e0b;
+  background: #fef3c7;
+  color: #f59e0b;
+  box-shadow: 0 0 0 2px #fde68a, 0 0 8px rgba(245, 158, 11, .5);
+}
+.star-mini svg { width: 16px; height: 16px; display: block; }
+.star-mini.active svg { fill: #f59e0b; }
+
+.fav-empty {
+  color: #6b7280; font-style: italic; padding: 8px 0;
 }
 </style>
 </head>
@@ -160,6 +218,7 @@
         <span style="color:#6b7280; font-size:14px;" id="block-info"></span>
       </div>
       <button class="btn btn-ghost" id="btn-random14" style="margin-top:8px;">Экзамен</button>
+      <button class="btn btn-fav" id="btn-favorites" style="margin-top:8px;">⭐ Избранное</button>
     </div>
 
     <div id="history-section" style="margin-top:28px; display:none;">
@@ -175,12 +234,29 @@
     </div>
   </div>
 
+  <!-- ЭКРАН ИЗБРАННЫХ -->
+  <div id="screen-favorites" class="card" style="display:none;">
+    <h2 style="margin-top:0">⭐ Избранное</h2>
+    <div class="controls" style="margin-top:0; margin-bottom:16px;">
+      <button class="btn btn-fav" id="btn-fav-shuffle">🔀 Перемешать и повторить</button>
+      <button class="btn btn-ghost" id="btn-fav-home">В меню</button>
+    </div>
+    <div id="fav-list"></div>
+  </div>
+
   <!-- ВОПРОС -->
   <div id="screen-quiz" class="card" style="display:none;">
     <div class="progress"><div id="progress-bar"></div></div>
     <div id="timer" style="display:none; float:right; font-weight:700; color:#1d4ed8; font-size:14px;">20:00</div>
     <div class="qnum" id="qnum"></div>
-    <div class="qtext" id="qtext"></div>
+    <div class="qhead">
+      <button class="star-btn" id="btn-star" type="button" title="В избранное" aria-label="Добавить в избранное">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round">
+          <polygon points="12,2 15,9 22,9.3 16.5,14 18.5,21 12,17 5.5,21 7.5,14 2,9.3 9,9"></polygon>
+        </svg>
+      </button>
+      <div class="qtext" id="qtext" style="margin-bottom:0;"></div>
+    </div>
     <div id="options"></div>
     <div class="qnav" id="qnav"></div>
     <div class="nav">
@@ -1588,18 +1664,19 @@ const QUESTIONS = [
     correct:4 }
 ];
 
-
 const MAX_SCORE = 14;
 const EXAM_SECONDS = 30 * 60;
-const PASS_CORRECT = 12; // с 12 включительно — экзамен сдан
+const PASS_CORRECT = 12;
 const LS_KEY = 'hr_trainer_history_v1';
 const LS_EXAM_KEY = 'hr_trainer_exam_history_v1';
+const LS_FAV_KEY = 'hr_trainer_favorites_v1';
 
 const state = { mode:null, questions:[], answers:[], index:0, timeLeft:0, timerId:null };
 
 const $ = id => document.getElementById(id);
 const screens = {
   start:$('screen-start'),
+  favorites:$('screen-favorites'),
   quiz:$('screen-quiz'),
   result:$('screen-result'),
   learned:$('screen-learned')
@@ -1627,7 +1704,39 @@ function shuffle(arr){
 }
 
 function escapeHtml(s){
-  return s.replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  return String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+
+/* ================= ИЗБРАННОЕ ================= */
+function qKey(q){ return q.block + ':' + q.num_in_block; }
+
+function loadFavorites(){
+  try { return JSON.parse(localStorage.getItem(LS_FAV_KEY)) || []; }
+  catch(e){ return []; }
+}
+function saveFavorites(arr){
+  try { localStorage.setItem(LS_FAV_KEY, JSON.stringify(arr)); } catch(e){}
+}
+function isFavorite(q){
+  return loadFavorites().includes(qKey(q));
+}
+function toggleFavorite(q){
+  const arr = loadFavorites();
+  const key = qKey(q);
+  const i = arr.indexOf(key);
+  if (i === -1) arr.push(key); else arr.splice(i, 1);
+  saveFavorites(arr);
+  return i === -1;
+}
+function favoriteQuestions(){
+  const keys = new Set(loadFavorites());
+  return QUESTIONS.filter(q => keys.has(qKey(q)));
+}
+function favoriteQuestionsOrdered(){
+  return favoriteQuestions().slice().sort((a, b) => {
+    if (a.block !== b.block) return a.block - b.block;
+    return a.num_in_block - b.num_in_block;
+  });
 }
 
 /* ================= ИСТОРИЯ ОБУЧЕНИЯ ================= */
@@ -1704,12 +1813,20 @@ function updateSubtitle(){
   updateBlockInfo();
   renderHistory();
   renderExamHistory();
+  renderFavoritesButtonState();
 }
 
 function updateBlockInfo(){
   const num = Number($('block-select').value);
   const qs = QUESTIONS.filter(q => q.block === num);
   $('block-info').textContent = `${qs.length} вопросов`;
+}
+
+function renderFavoritesButtonState(){
+  const n = loadFavorites().length;
+  const btn = $('btn-favorites');
+  if (!btn) return;
+  btn.textContent = n ? `⭐ Избранное (${n})` : '⭐ Избранное';
 }
 
 function renderHistory(){
@@ -1832,8 +1949,31 @@ function renderReview(questions, answers){
         ? '<span class="badge badge-skip">без ответа</span>'
         : '<span class="badge badge-no">неверно</span>';
     const label = `[${q.block_title || ('Блок ' + q.block)} · №${q.num_in_block}]`;
-    head.innerHTML = `${i + 1}. ${label} ${escapeHtml(q.question)} ${badge}`;
-    item.appendChild(head);
+
+    const star = document.createElement('button');
+    star.type = 'button';
+    star.className = 'star-mini' + (isFavorite(q) ? ' active' : '');
+    star.title = 'В избранное';
+    star.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><polygon points="12,2 15,9 22,9.3 16.5,14 18.5,21 12,17 5.5,21 7.5,14 2,9.3 9,9"></polygon></svg>';
+    star.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const now = toggleFavorite(q);
+      star.classList.toggle('active', now);
+      renderFavoritesButtonState();
+    });
+
+    const headRow = document.createElement('div');
+    headRow.style.display = 'flex';
+    headRow.style.alignItems = 'flex-start';
+    headRow.style.gap = '8px';
+    headRow.appendChild(star);
+
+    const headText = document.createElement('div');
+    headText.style.flex = '1';
+    headText.innerHTML = `${i + 1}. ${label} ${escapeHtml(q.question)} ${badge}`;
+    headRow.appendChild(headText);
+
+    item.appendChild(headRow);
 
     q.options.forEach((opt, j) => {
       const div = document.createElement('div');
@@ -1861,11 +2001,11 @@ function renderReview(questions, answers){
 }
 
 /* ================= СЕССИЯ ================= */
-function startSession(mode, list, preAnswers){
+function startSession(mode, list, preAnswers, startIndex){
   state.mode = mode;
   state.questions = list;
   state.answers = preAnswers ? preAnswers.slice() : new Array(list.length).fill(null);
-  state.index = 0;
+  state.index = (typeof startIndex === 'number' && startIndex >= 0 && startIndex < list.length) ? startIndex : 0;
   $('btn-restart').style.display = '';
   $('verdict').style.display = 'none';
   show('quiz');
@@ -1875,7 +2015,6 @@ function startSession(mode, list, preAnswers){
 }
 
 /* ================= ФОРМИРОВАНИЕ ЭКЗАМЕНА ================= */
-/* По одному случайному вопросу из каждого из 14 блоков, в порядке блоков */
 function buildExamQuestions(){
   const picked = [];
   for (let n = 1; n <= 14; n++) {
@@ -1905,11 +2044,10 @@ function startExamTimer(){
       state.timeLeft = 0;
       $('timer').textContent = '00:00';
       stopExamTimer();
-      finish(); // автозавершение экзамена
+      finish();
       return;
     }
     $('timer').textContent = fmtTime(state.timeLeft);
-    // подсветка последних 60 секунд
     $('timer').style.color = state.timeLeft <= 60 ? '#991b1b' : '#1d4ed8';
   }, 1000);
 }
@@ -1927,12 +2065,18 @@ function render(){
   const q = state.questions[state.index];
   const total = state.questions.length;
   const chosen = state.answers[state.index];
-  const isLearn = state.mode === 'block';
+  const isLearn = state.mode === 'block' || state.mode === 'fav-single' || state.mode === 'fav-all';
   const isExam = state.mode === 'random';
 
   $('progress-bar').style.width = ((state.index + 1) / total * 100) + '%';
   $('qnum').textContent = `Вопрос ${state.index + 1} из ${total} · ${q.block_title || ('Блок ' + q.block)}`;
   $('qtext').textContent = q.question;
+
+  const starBtn = $('btn-star');
+  if (starBtn) {
+    starBtn.classList.toggle('active', isFavorite(q));
+    starBtn.style.display = (isLearn || isExam) ? 'inline-flex' : 'none';
+  }
 
   const box = $('options');
   box.innerHTML = '';
@@ -1952,7 +2096,7 @@ function render(){
 
     label.addEventListener('click', () => {
       state.answers[state.index] = i;
-      if (isLearn) persistBlockProgress();
+      if (state.mode === 'block') persistBlockProgress();
       render();
     });
 
@@ -1979,12 +2123,11 @@ function render(){
   $('btn-prev').disabled = state.index === 0;
   $('btn-prev').style.opacity = state.index === 0 ? .45 : 1;
 
-  // «Закончить экзамен» — только в режиме экзамена
   $('btn-finish-exam').style.display = isExam ? 'inline-block' : 'none';
 
   const answered = state.answers[state.index] !== null;
   const last = state.index === total - 1;
-  $('btn-next').textContent = last ? (isLearn ? 'Завершить обучение' : 'Завершить') : 'Далее →';
+  $('btn-next').textContent = last ? (isLearn ? 'К списку' : 'К списку') : 'Далее →';
   $('btn-next').disabled = !answered;
   $('btn-next').style.opacity = answered ? 1 : .55;
 }
@@ -2000,7 +2143,11 @@ function finish(){
     return;
   }
 
-  // экзамен (обычное завершение или досрочное)
+  if (state.mode === 'fav-single' || state.mode === 'fav-all'){
+    openFavoritesScreen();
+    return;
+  }
+
   const total = state.questions.length;
   let correctCount = 0;
   state.questions.forEach((q, i) => { if (state.answers[i] === q.correct) correctCount++; });
@@ -2008,7 +2155,6 @@ function finish(){
   const passed = correctCount >= PASS_CORRECT;
   const answeredCount = state.answers.filter(a => a !== null).length;
 
-  // сохраняем в историю экзаменов
   addExamRecord({
     date: Date.now(),
     questions: state.questions.map(q => ({
@@ -2040,6 +2186,62 @@ function finish(){
   show('result');
 }
 
+/* ================= ИЗБРАННЫЕ: ЭКРАН ================= */
+function renderFavoritesScreen(){
+  const list = $('fav-list');
+  const favs = favoriteQuestionsOrdered();
+  list.innerHTML = '';
+  if (!favs.length){
+    const p = document.createElement('div');
+    p.className = 'fav-empty';
+    p.textContent = 'Вы пока не отметили ни одного вопроса. Нажмите звёздочку слева от вопроса в режиме обучения или экзамена.';
+    list.appendChild(p);
+    $('btn-fav-shuffle').style.display = 'none';
+    return;
+  }
+  $('btn-fav-shuffle').style.display = 'inline-block';
+
+  favs.forEach((q, idx) => {
+    const item = document.createElement('div');
+    item.className = 'history-item';
+    item.title = 'Открыть этот вопрос';
+    const left = document.createElement('div');
+    left.style.flex = '1';
+    left.innerHTML = `<div class="history-title">${escapeHtml(q.question)}</div>
+      <div class="history-meta">${escapeHtml(q.block_title || ('Блок ' + q.block))} · №${q.num_in_block}</div>`;
+
+    const star = document.createElement('button');
+    star.type = 'button';
+    star.className = 'star-mini active';
+    star.title = 'Убрать из избранного';
+    star.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><polygon points="12,2 15,9 22,9.3 16.5,14 18.5,21 12,17 5.5,21 7.5,14 2,9.3 9,9"></polygon></svg>';
+    star.addEventListener('click', (e) => {
+      e.stopPropagation();
+      toggleFavorite(q);
+      renderFavoritesButtonState();
+      renderFavoritesScreen();
+    });
+
+    // Клик по карточке — открыть выбранный вопрос в составе всей колоды,
+    // отсортированной по естественному порядку (блок 1→14), с фокусом на выбранном.
+    item.addEventListener('click', () => {
+      const ordered = favoriteQuestionsOrdered();
+      const startIdx = ordered.findIndex(x => qKey(x) === qKey(q));
+      startSession('fav-single', ordered, new Array(ordered.length).fill(null), startIdx < 0 ? 0 : startIdx);
+    });
+
+    item.appendChild(left);
+    item.appendChild(star);
+    list.appendChild(item);
+  });
+}
+
+function openFavoritesScreen(){
+  renderFavoritesButtonState();
+  renderFavoritesScreen();
+  show('favorites');
+}
+
 /* ================= КНОПКИ ================= */
 function goHome(){
   stopExamTimer();
@@ -2050,6 +2252,7 @@ function goHome(){
 $('btn-menu-global').addEventListener('click', goHome);
 $('btn-home').addEventListener('click', goHome);
 $('btn-learned-home').addEventListener('click', goHome);
+$('btn-fav-home').addEventListener('click', goHome);
 
 $('block-select').addEventListener('change', updateBlockInfo);
 
@@ -2067,6 +2270,22 @@ $('btn-block').addEventListener('click', () => {
 $('btn-random14').addEventListener('click', () => {
   if (QUESTIONS.length === 0) { alert('Нет вопросов.'); return; }
   startSession('random', buildExamQuestions());
+});
+
+$('btn-favorites').addEventListener('click', openFavoritesScreen);
+
+$('btn-fav-shuffle').addEventListener('click', () => {
+  const favs = favoriteQuestions();
+  if (!favs.length){ alert('В избранном нет вопросов.'); return; }
+  startSession('fav-all', shuffle(favs), new Array(favs.length).fill(null));
+});
+
+$('btn-star').addEventListener('click', () => {
+  const q = state.questions[state.index];
+  if (!q) return;
+  const now = toggleFavorite(q);
+  $('btn-star').classList.toggle('active', now);
+  renderFavoritesButtonState();
 });
 
 $('btn-prev').addEventListener('click', () => {
