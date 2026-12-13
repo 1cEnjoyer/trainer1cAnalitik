@@ -63,7 +63,7 @@
     width: 100%;
     text-align: center;
     min-height: 52px;
-    color: #000000;
+    color: #FFFFFF;
   }
   
   .progress { height: 6px; background: #e5e7eb; border-radius: 99px; overflow: hidden; margin-bottom: 18px; }
@@ -219,7 +219,53 @@
     .menu-grid { gap: 8px; margin-bottom: 12px; }
     .menu-grid .btn { font-size: 16px; padding: 10px 12px; min-height: 44px; }
   }
-</style>
+
+/* Объемный градиент и эффекты для кнопок главного меню */
+#btn-block, 
+#btn-random14, 
+#btn-favorites {
+    /* Красивый синий градиент сверху вниз */
+    background: linear-gradient(180deg, #3b82f6 0%, #2563eb 100%) !important; 
+    color: #FFFFFF !important;
+    
+    /* Обводка текста (оставляем) */
+    text-shadow: 
+        -1px -1px 0 #000,  
+         1px -1px 0 #000,
+        -1px  1px 0 #000,
+         1px  1px 0 #000;
+          
+    /* Объемная тень под кнопкой и внутри */
+    box-shadow: 
+        0 4px 6px rgba(0, 0, 0, 0.25),      /* Тень под кнопкой */
+        inset 0 2px 0 rgba(255, 255, 255, 0.3), /* Блик сверху */
+        inset 0 -2px 0 rgba(0, 0, 0, 0.15);     /* Тень снизу */
+        
+    border: 1px solid #1d4ed8; /* Темная рамка для четкости */
+    transition: all 0.15s ease-in-out;
+}
+
+/* Эффект при наведении (кнопка становится чуть светлее) */
+#btn-block:hover, 
+#btn-random14:hover, 
+#btn-favorites:hover {
+    background: linear-gradient(180deg, #4f8df9 0%, #3b82f6 100%) !important;
+    transform: translateY(-1px); /* Легкий подъем */
+    box-shadow: 
+        0 6px 8px rgba(0, 0, 0, 0.3), 
+        inset 0 2px 0 rgba(255, 255, 255, 0.4),
+        inset 0 -2px 0 rgba(0, 0, 0, 0.15);
+}
+
+/* Эффект при нажатии (кнопка "вдавливается") */
+#btn-block:active, 
+#btn-random14:active, 
+#btn-favorites:active {
+    transform: translateY(1px);
+    box-shadow: 
+        0 2px 4px rgba(0, 0, 0, 0.2), 
+        inset 0 2px 4px rgba(0, 0, 0, 0.3);
+}</style>
 </head>
 <body>
 <div class="wrap">
