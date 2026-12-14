@@ -1776,12 +1776,14 @@ function shuffle(arr){
 function escapeHtml(s){
   return String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 }
+
 function plural(n, one, few, many){
   const n10 = n % 10, n100 = n % 100;
   if (n10 === 1 && n100 !== 11) return one;
   if (n10 >= 2 && n10 <= 4 && (n100 < 10 || n100 >= 20)) return few;
   return many;
 }
+
 /* ================= ИЗБРАННОЕ ================= */
 function qKey(q){ return q.block + ':' + q.num_in_block; }
 
@@ -1830,11 +1832,10 @@ function persistBlockProgress(){
   const title = state.questions[0].block_title || ('Блок ' + block);
   const h = loadHistory();
   const prev = h[block] || {};
-  const prevCompleted = !!prev.completed;
+  const prevTotal = (prev.ids || []).length;
+  const prevAnswered = (prev.answers || []).filter(a => a !== null).length;
+  const prevCompleted = !!prev.completed || (prevTotal > 0 && prevAnswered >= prevTotal);
   const allAnswered = state.answers.every(a => a !== null);
-  // Флаг "пройден до конца" — липкий: однажды true, уже не сбрасывается
-  // (сбрасывается только кнопкой «Очистить историю прохождения» либо
-  // при переоткрытии пройденного блока — см. renderBlocksScreen()).
   const completed = prevCompleted || allAnswered;
   h[block] = {
     title,
@@ -1856,10 +1857,11 @@ function buildBlockFromHistory(blockNum){
   if (!list.length) return null;
   const answers = (entry.answers || []).slice(0, list.length);
   while (answers.length < list.length) answers.push(null);
+  const allAnswered = answers.every(a => a !== null);
   return {
     list,
     answers,
-    completed: !!entry.completed,
+    completed: !!entry.completed || allAnswered,
     lastIndex: (typeof entry.lastIndex === 'number' && entry.lastIndex >= 0 && entry.lastIndex < list.length) ? entry.lastIndex : 0
   };
 }
@@ -1874,13 +1876,13 @@ function blockStats(blockNum){
     const q = QUESTIONS.find(q => q.block === blockNum && q.num_in_block === entry.ids[i]);
     return acc + (q && a === q.correct ? 1 : 0);
   }, 0);
-  
+
+  const completed = !!entry.completed || (total > 0 && answered >= total);
+
   let status = 'new';
-  if (entry.completed) {
-    // Блок хотя бы раз пройден до конца.
+  if (completed) {
     status = (correct === total && total > 0) ? 'perfect' : 'errors';
   } else if (answered > 0 || entry.lastIndex !== undefined) {
-    // Запись есть — значит блок открывали: статус «В процессе».
     status = 'progress';
   }
   return { answered, correct, total, status };
@@ -2158,7 +2160,6 @@ function render(){
     label.addEventListener('click', () => {
       state.answers[state.index] = i;
       state.qnavAnswers[state.index] = i;
-      // После первого нового ответа подсветка снова работает до конца сессии.
       state.revealAnswers = true;
       if (state.mode === 'block') persistBlockProgress();
       render();
@@ -2293,8 +2294,7 @@ function renderBlocksScreen(){
 
       const restored = buildBlockFromHistory(num);
       if (restored && restored.completed){
-        // Блок уже пройден: при заходе переводим его в состояние 1 («не пройден»):
-        // сбрасываем completed, answers и lastIndex в истории.
+        // Блок уже пройден: при заходе переводим в состояние 1 («не пройден»).
         const h = loadHistory();
         h[num] = {
           title: info.title,
@@ -2306,17 +2306,11 @@ function renderBlocksScreen(){
         };
         saveHistory(h);
 
-        // Открываем блок заново без старых ответов и без подсветки.
         startSession('block', restored.list, null, 0, false, null);
       } else if (restored){
-        // Блок в процессе (или только что переведён в состояние 1):
-        // продолжаем с сохранённых ответов и с подсветкой.
-        // Если ответов ещё нет (только что зашли заново) — revealAnswers=false,
-        // но как только пользователь ответит, подсветка включится (см. render()).
         const hasAnyAnswer = restored.answers.some(a => a !== null);
         startSession('block', restored.list, restored.answers, restored.lastIndex, hasAnyAnswer, restored.answers);
       } else {
-        // Совсем новый блок.
         startSession('block', qs, null, 0, true, null);
       }
     });
