@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Тренажёр для подготовки к экзамену <br>1с:Аналитик "Кадровый учет и расчет зарплаты"</title>
+<title>Тренажёр для подготовки к экзамену 1с:Аналитик "Кадровый учет и расчет зарплаты"</title>
 <style>
   * { box-sizing: border-box; }
   body {
@@ -117,6 +117,8 @@
   .badge-no { background: #f8cfcf; color: #7f1d1d; }
   .badge-skip { background: #e5e7eb; color: #374151; }
   .controls { margin-top: 18px; display: flex; gap: 10px; flex-wrap: wrap; }
+  .controls-between { margin-top: 18px; display: flex; gap: 10px; flex-wrap: wrap; justify-content: space-between; align-items: center; }
+  .controls-between .btn-danger { margin-left: auto; }
   
   .history-item {
     display: flex; justify-content: space-between; align-items: center;
@@ -302,8 +304,9 @@
   <div id="screen-blocks" class="card" style="display:none;">
     <h2 style="margin-top:0">Обучение · выберите блок</h2>
     <div id="blocks-list"></div>
-    <div class="controls">
+    <div class="controls-between">
       <button class="btn btn-ghost" id="btn-blocks-home">В меню</button>
+      <button class="btn btn-danger" id="btn-clear-block-history">Очистить историю прохождения</button>
     </div>
   </div>
 
@@ -1734,7 +1737,7 @@ const LS_EXAM_KEY = 'hr_trainer_exam_history_v1';
 const LS_FAV_KEY = 'hr_trainer_favorites_v1';
 const LS_KEY = 'hr_trainer_history_v1';
 
-const state = { mode:null, questions:[], answers:[], index:0, timeLeft:0, timerId:null };
+const state = { mode:null, questions:[], answers:[], qnavAnswers:[], index:0, timeLeft:0, timerId:null, revealAnswers:true };
 
 const $ = id => document.getElementById(id);
 const screens = {
@@ -1773,7 +1776,12 @@ function shuffle(arr){
 function escapeHtml(s){
   return String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 }
-
+function plural(n, one, few, many){
+  const n10 = n % 10, n100 = n % 100;
+  if (n10 === 1 && n100 !== 11) return one;
+  if (n10 >= 2 && n10 <= 4 && (n100 < 10 || n100 >= 20)) return few;
+  return many;
+}
 /* ================= ИЗБРАННОЕ ================= */
 function qKey(q){ return q.block + ':' + q.num_in_block; }
 
@@ -1821,11 +1829,20 @@ function persistBlockProgress(){
   const block = state.questions[0].block;
   const title = state.questions[0].block_title || ('Блок ' + block);
   const h = loadHistory();
+  const prev = h[block] || {};
+  const prevCompleted = !!prev.completed;
+  const allAnswered = state.answers.every(a => a !== null);
+  // Флаг "пройден до конца" — липкий: однажды true, уже не сбрасывается
+  // (сбрасывается только кнопкой «Очистить историю прохождения» либо
+  // при переоткрытии пройденного блока — см. renderBlocksScreen()).
+  const completed = prevCompleted || allAnswered;
   h[block] = {
     title,
     updatedAt: Date.now(),
     answers: state.answers.slice(),
-    ids: state.questions.map(q => q.num_in_block)
+    ids: state.questions.map(q => q.num_in_block),
+    lastIndex: state.index,
+    completed
   };
   saveHistory(h);
 }
@@ -1839,7 +1856,12 @@ function buildBlockFromHistory(blockNum){
   if (!list.length) return null;
   const answers = (entry.answers || []).slice(0, list.length);
   while (answers.length < list.length) answers.push(null);
-  return { list, answers };
+  return {
+    list,
+    answers,
+    completed: !!entry.completed,
+    lastIndex: (typeof entry.lastIndex === 'number' && entry.lastIndex >= 0 && entry.lastIndex < list.length) ? entry.lastIndex : 0
+  };
 }
 
 function blockStats(blockNum){
@@ -1854,12 +1876,12 @@ function blockStats(blockNum){
   }, 0);
   
   let status = 'new';
-  if (answered > 0) {
-    if (answered >= total && total > 0) {
-      status = (correct === total) ? 'perfect' : 'errors';
-    } else {
-      status = 'progress';
-    }
+  if (entry.completed) {
+    // Блок хотя бы раз пройден до конца.
+    status = (correct === total && total > 0) ? 'perfect' : 'errors';
+  } else if (answered > 0 || entry.lastIndex !== undefined) {
+    // Запись есть — значит блок открывали: статус «В процессе».
+    status = 'progress';
   }
   return { answered, correct, total, status };
 }
@@ -2036,11 +2058,13 @@ function renderReview(questions, answers){
 }
 
 /* ================= СЕССИЯ ================= */
-function startSession(mode, list, preAnswers, startIndex){
+function startSession(mode, list, preAnswers, startIndex, revealAnswers, preQnavAnswers){
   state.mode = mode;
   state.questions = list;
   state.answers = preAnswers ? preAnswers.slice() : new Array(list.length).fill(null);
+  state.qnavAnswers = preQnavAnswers ? preQnavAnswers.slice() : state.answers.slice();
   state.index = (typeof startIndex === 'number' && startIndex >= 0 && startIndex < list.length) ? startIndex : 0;
+  state.revealAnswers = (revealAnswers === undefined) ? true : !!revealAnswers;
   $('btn-restart').style.display = '';
   $('verdict').style.display = 'none';
   show('quiz');
@@ -2122,7 +2146,7 @@ function render(){
     const label = document.createElement('label');
     label.className = 'option';
 
-    if (isLearn && chosen !== null){
+    if (isLearn && state.revealAnswers && chosen !== null){
       if (i === q.correct) label.classList.add('correct');
       else if (i === chosen) label.classList.add('wrong');
     } else if (chosen === i) {
@@ -2133,6 +2157,9 @@ function render(){
 
     label.addEventListener('click', () => {
       state.answers[state.index] = i;
+      state.qnavAnswers[state.index] = i;
+      // После первого нового ответа подсветка снова работает до конца сессии.
+      state.revealAnswers = true;
       if (state.mode === 'block') persistBlockProgress();
       render();
     });
@@ -2147,8 +2174,8 @@ function render(){
       const b = document.createElement('button');
       b.className = 'qdot';
       if (i === state.index) b.classList.add('current');
-      if (isLearn && state.answers[i] !== null){
-        b.classList.add(state.answers[i] === state.questions[i].correct ? 'ok' : 'no');
+      if (isLearn && state.qnavAnswers[i] !== null && state.qnavAnswers[i] !== undefined){
+        b.classList.add(state.qnavAnswers[i] === state.questions[i].correct ? 'ok' : 'no');
       }
       b.textContent = i + 1;
       b.type = 'button';
@@ -2237,49 +2264,60 @@ function renderBlocksScreen(){
   
   blocks.forEach(([num, info]) => {
     const st = blockStats(num);
-    let statusLabel, action, actionColor;
+    let statusLabel;
     let extraClass = '';
 
     if (st.status === 'perfect'){
       statusLabel = 'Пройден';
-      action = 'Пройти заново';
-      actionColor = '#065f46';
       extraClass = 'block-done-perfect';
     } else if (st.status === 'errors'){
-      statusLabel = `Пройден с ошибками`;
-      action = 'Пройти заново';
-      actionColor = '#16a34a';
+      statusLabel = 'Пройден с ошибками';
       extraClass = 'block-done-errors';
     } else if (st.status === 'progress') {
       statusLabel = `В процессе · ${st.answered}/${st.total}`;
-      action = 'Продолжить';
-      actionColor = '#2563eb';
     } else {
-      statusLabel = `Не начат · ${info.count} вопросов`;
-      action = 'Начать';
-      actionColor = '#2563eb';
+      statusLabel = `Не начат · ${info.count} ${plural(info.count, 'вопрос', 'вопроса', 'вопросов')}`;
     }
 
     const item = document.createElement('div');
     item.className = 'history-item ' + extraClass;
-    item.title = action;
     item.innerHTML = `
       <div>
         <div class="history-title">${escapeHtml(info.title)}</div>
         <div class="history-meta">${statusLabel}</div>
       </div>
-      <div style="color:${actionColor}; font-weight:600;">${action}</div>
     `;
     item.addEventListener('click', () => {
       const qs = QUESTIONS.filter(q => q.block === num)
         .sort((a,b) => a.num_in_block - b.num_in_block);
-      
-      // Функционал "Пройти заново" теперь идентичен "Продолжить"
+
       const restored = buildBlockFromHistory(num);
-      if (restored) {
-        startSession('block', restored.list, restored.answers);
+      if (restored && restored.completed){
+        // Блок уже пройден: при заходе переводим его в состояние 1 («не пройден»):
+        // сбрасываем completed, answers и lastIndex в истории.
+        const h = loadHistory();
+        h[num] = {
+          title: info.title,
+          updatedAt: Date.now(),
+          answers: new Array(restored.list.length).fill(null),
+          ids: restored.list.map(q => q.num_in_block),
+          lastIndex: 0,
+          completed: false
+        };
+        saveHistory(h);
+
+        // Открываем блок заново без старых ответов и без подсветки.
+        startSession('block', restored.list, null, 0, false, null);
+      } else if (restored){
+        // Блок в процессе (или только что переведён в состояние 1):
+        // продолжаем с сохранённых ответов и с подсветкой.
+        // Если ответов ещё нет (только что зашли заново) — revealAnswers=false,
+        // но как только пользователь ответит, подсветка включится (см. render()).
+        const hasAnyAnswer = restored.answers.some(a => a !== null);
+        startSession('block', restored.list, restored.answers, restored.lastIndex, hasAnyAnswer, restored.answers);
       } else {
-        startSession('block', qs, null);
+        // Совсем новый блок.
+        startSession('block', qs, null, 0, true, null);
       }
     });
     list.appendChild(item);
@@ -2330,7 +2368,7 @@ function renderFavoritesScreen(){
     item.addEventListener('click', () => {
       const ordered = favoriteQuestionsOrdered();
       const startIdx = ordered.findIndex(x => qKey(x) === qKey(q));
-      startSession('fav-single', ordered, new Array(ordered.length).fill(null), startIdx < 0 ? 0 : startIdx);
+      startSession('fav-single', ordered, new Array(ordered.length).fill(null), startIdx < 0 ? 0 : startIdx, true);
     });
 
     item.appendChild(left);
@@ -2372,7 +2410,7 @@ $('btn-favorites').addEventListener('click', openFavoritesScreen);
 $('btn-fav-shuffle').addEventListener('click', () => {
   const favs = favoriteQuestions();
   if (!favs.length){ alert('В избранном нет вопросов.'); return; }
-  startSession('fav-all', shuffle(favs), new Array(favs.length).fill(null));
+  startSession('fav-all', shuffle(favs), new Array(favs.length).fill(null), 0, true);
 });
 
 $('btn-star').addEventListener('click', () => {
@@ -2416,6 +2454,13 @@ $('btn-clear-exam-history').addEventListener('click', () => {
   if (!confirm('Удалить всю историю экзаменов?')) return;
   saveExamHistory([]);
   renderExamHistory();
+});
+
+/* Очистка истории прохождения блоков (избранное и история экзаменов не затрагиваются) */
+$('btn-clear-block-history').addEventListener('click', () => {
+  if (!confirm('Очистить историю прохождения вопросов в блоках? Избранное и история экзаменов останутся без изменений.')) return;
+  saveHistory({});
+  renderBlocksScreen();
 });
 
 /* ================= СТАРТ ================= */
